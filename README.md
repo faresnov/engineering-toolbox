@@ -4,6 +4,14 @@
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.2.0-29634b)](VERSION)
 
+## Start here
+
+[Product overview and worked example](https://faresnov.com/software/engineering-toolbox) · [Versioned release v1.2.0](https://github.com/faresnov/engineering-toolbox/releases/tag/v1.2.0) · [Technical guide](docs/VALIDATION.md) · [Open free calculators](https://faresnov.com/tools/)
+
+**Documented fictional example:** Interactive calculators: **16** · Editable worksheets: **12** · Fictional OEE: **77.08%** · Fictional takt time: **42 s**.
+
+The OEE and takt examples are independent teaching fixtures; they are not measured performance from a particular facility.
+
 **[Launch Engineering Toolbox](https://faresnov.com/tools/)** · [Shopfloor Insights](https://faresnov.com/open-source/shopfloor-app) · [Engineering ecosystem](https://faresnov.com/engineering)
 
 | Calculator | Worked fictional example |
@@ -21,7 +29,7 @@
 | [MTBF and reliability](https://faresnov.com/tools/mtbf-reliability-calculator) | Constant-hazard model and zero-failure bound |
 | [Discrete-event line simulator](https://faresnov.com/tools/discrete-event-line-simulator) | Seeded finite-buffer blocking and throughput |
 
-Open each calculator for equations, editable examples, charts, JSON exports, print view and interpretation limitations. All calculations run in the browser. No login is needed. [Eight original editable worksheets](https://faresnov.com/tools/#templates) support risk analysis, problem solving, time studies and loss logging.
+Open each calculator for equations, editable examples, charts, JSON exports, print view and interpretation limitations. All calculations run in the browser. No login is needed. [Twelve original editable worksheets](https://faresnov.com/tools/#templates) support risk analysis, problem solving, time studies and loss logging.
 
 ## Develop locally
 

@@ -7,8 +7,19 @@ authors:
     family-names: Al-Shubeilat
     orcid: "https://orcid.org/0009-0005-3147-0691"
 repository-code: "https://github.com/faresnov/engineering-toolbox"
-url: "https://faresnov.com/tools/"
+url: "https://faresnov.com/software/engineering-toolbox"
 license: MIT
 version: "1.2.0"
 date-released: 2026-12-25
 doi: "10.5281/zenodo.25622784"
+keywords:
+  - "battery"
+  - "calculators"
+  - "engineering"
+  - "industrial-engineering"
+  - "javascript"
+  - "lean-manufacturing"
+  - "manufacturing"
+  - "oee"
+  - "process-capability"
+  - "quality-engineering"
