@@ -1,0 +1,48 @@
+# Engineering Toolbox
+
+**Free, local-first engineering calculators and editable worksheets by Fares Al-Shubeilat.**
+
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.0.0-29634b)](VERSION)
+
+**[Launch Engineering Toolbox](https://faresnov.com/tools/)** · [Shopfloor Insights](https://faresnov.com/open-source/shopfloor-app) · [Engineering ecosystem](https://faresnov.com/engineering)
+
+| Calculator | Worked fictional example |
+|---|---|
+| [OEE](https://faresnov.com/tools/oee-calculator) | 77.08% OEE |
+| [First-pass yield](https://faresnov.com/tools/first-pass-yield-calculator) | 33.33% FPY vs 66.67% latest-pass |
+| [Takt & capacity](https://faresnov.com/tools/takt-time-calculator) | 42 s takt, 560 modeled pieces |
+| [Line bottleneck](https://faresnov.com/tools/line-bottleneck-simulator) | 80 to 90 pieces/hour |
+| [Process capability](https://faresnov.com/tools/process-capability-calculator) | Cpk 1.33 |
+| [Nominal battery energy](https://faresnov.com/tools/battery-energy-calculator) | 2.56 kWh nominal |
+| [Torque tolerance](https://faresnov.com/tools/torque-tolerance-calculator) | 45–55 N·m numerical band |
+| [Downtime Pareto](https://faresnov.com/tools/downtime-pareto-calculator) | 70 min grouped downtime |
+
+Open each calculator for equations, editable examples, charts, JSON exports, print view and interpretation limitations. All calculations run in the browser. No login is needed. [Six original editable worksheets](https://faresnov.com/tools/#templates) support risk analysis, problem solving, time studies and loss logging.
+
+## Develop locally
+
+Requires Node.js 22+; no package installations or external dependencies.
+
+```sh
+node --test tests/*.test.mjs
+node scripts/build.mjs
+node scripts/serve.mjs
+````
+
+Open http://localhost:8080/tools/ after starting the development server. The site uses file-based HTML and extensionless paths; this server maps them locally. The `dist/tools` directory contains generated pages and assets; the website deploys these into its static public root.
+
+## Validation and responsible use
+
+[Validation guide](docs/VALIDATION.md) · [Calculation functions](src/calculators.mjs) · [Worked examples and assumptions](src/catalog.mjs) · [Test suite](tests/calculators.test.mjs)
+
+The examples are fictional; no employer records or proprietary production code are included. Results are educational engineering estimates, not operational safety guidance, equipment settings, certified calculations or product-release decisions. Process capability requires a suitable variation estimate and separate stability evaluation; battery energy is nominal arithmetic only.
+
+## Cite this software
+
+Use GitHub’s “Cite this repository” option or [CITATION.cff](CITATION.cff). Include the version and URL when publishing reproducible work.
+
+## Contribute
+
+Report defects with a small invented example, expected result and actual output. Suggestions for additional documented calculations are welcome. Please do not attach employer datasets or confidential information.
+
+MIT licensed.
