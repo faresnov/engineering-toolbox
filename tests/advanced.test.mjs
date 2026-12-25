@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {imrCalc,grrCalc,reliabilityCalc,flowCalc} from '../src/advanced.mjs';
+const close=(actual,expected,eps=1e-8)=>assert.ok(Math.abs(actual-expected)<eps,`${actual} != ${expected}`);
+test('I-MR known-answer values and ranges',()=>{const v=imrCalc({values:'1 2 3 4 5'});assert.equal(v.center,3);assert.deepEqual(v.ranges,[1,1,1,1]);close(v.mrbar,1);close(v.upper,3+3/1.128);close(v.mrUpper,3.267);assert.deepEqual(v.flags,[]);});
+test('I-MR degenerate and invalid readings',()=>{assert.match(imrCalc({values:'2,2,2'}).warning,/collapse/);assert.throws(()=>imrCalc({values:'2,no'}));assert.throws(()=>imrCalc({values:'1'}));});
+test('balanced crossed ANOVA known answer, pure repeatability and part effect',()=>{const rows=['P1,A,0','P1,A,2','P1,B,0','P1,B,2','P2,A,4','P2,A,6','P2,B,4','P2,B,6'].join('\n');const r=grrCalc({rows,tolerance:12});close(r.variances.repeatability,2);close(r.variances.operator,0);close(r.variances.interaction,0);close(r.variances.part,8);close(r.study,Math.sqrt(.2));close(r.percentTolerance,6*Math.sqrt(2)/12);assert.equal(r.ndc,2);});
+test('gage R&R rejects incomplete and unbalanced studies',()=>{assert.throws(()=>grrCalc({rows:'P1,A,1\nP1,A,2\nP2,B,2\nP2,B,3',tolerance:0}));});
+test('exponential reliability known answer',()=>{const r=reliabilityCalc({exposure:10000,failures:5,mission:1000});assert.equal(r.mtbf,2000);close(r.reliability,Math.exp(-.5));});
+test('zero failure rate confidence bound; negative counts rejected',()=>{const r=reliabilityCalc({exposure:1000,failures:0,mission:10});assert.equal(r.mtbf,null);close(r.zeroUpper,-Math.log(.05)/1000);assert.throws(()=>reliabilityCalc({exposure:1000,failures:-1,mission:10}));});
+test('deterministic empty serial line, direct transfer',()=>{const r=flowCalc({a:10,b:10,c:10,jitter:0,buffer:0,minutes:1,seed:42});assert.equal(r.output,4);assert.equal(r.meanWip,2.5);close(r.rate,240);assert.deepEqual(r.bufferPeak,[0,0]);});
+test('seeded variation reproducible and station share conservation',()=>{const v={a:34,b:45,c:40,jitter:20,buffer:2,minutes:420,seed:42},r=flowCalc(v);assert.deepEqual(r,flowCalc(v));assert.notDeepEqual(r,flowCalc({...v,seed:43}));assert.ok(r.output>0);r.busy.forEach((x,i)=>close(x+r.blocked[i]+r.idle[i],1));assert.ok(r.bufferPeak.every(x=>x<=2));});
+test('blocked direct transfer cannot exceed bottleneck and zero buffer',()=>{const r=flowCalc({a:1,b:10,c:2,jitter:0,buffer:0,minutes:1,seed:1});assert.ok(r.output<=6);assert.ok(r.blocked[0]>.5);assert.deepEqual(r.bufferPeak,[0,0]);assert.throws(()=>flowCalc({a:1,b:1,c:1,jitter:0,buffer:-1,minutes:1,seed:1}));});

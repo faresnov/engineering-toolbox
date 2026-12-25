@@ -1,4 +1,5 @@
 // Faresnov Engineering Toolbox. Independent analytical utilities; MIT license.
+import {advanced} from './advanced.mjs';
 const MAX = 1e12;
 export function value(x,name,{min=-MAX,max=MAX,integer=false,positive=false}={}) {
   if (typeof x === 'string' && x.trim() === '') throw Error(name+' is required.');
@@ -63,4 +64,4 @@ export function pareto(v){
   const sorted=[...totals].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0));const total=sorted.reduce((s,[,m])=>s+m,0);if(total<=0)throw Error('Enter at least one nonzero duration.');
   let cumulative=0;const ranked=sorted.map(([reason,minutes])=>{cumulative+=minutes;return {reason,minutes,share:minutes/total,cumulative:cumulative/total};});return {total,ranked};
 }
-export const calculators={oee,yield:yieldCalc,takt,capability,battery,torque,line,pareto};
+export const calculators={oee,yield:yieldCalc,takt,capability,battery,torque,line,pareto,...advanced};

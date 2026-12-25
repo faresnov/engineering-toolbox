@@ -16,3 +16,12 @@ Version 1.0.1. The calculator engine is pure JavaScript; the browser views consu
 Test error cases and edge cases (undefined factors, inconsistent counts, negative capability index, tied bottlenecks, duplicate downtime reasons). Check rounding separately from exact computations. JSON export contains inputs, result and software version. When inputs change, the display clears until Calculate is pressed again.
 
 The worksheet templates are independent, generic starting points, not reproductions of proprietary standards, or a substitute for customer-approved forms. Document local scale definitions, ownership and verification methods.
+
+## Advanced calculators (v1.1.0)
+
+- I-MR: adjacent absolute ranges and estimated three-sigma limits; short histories and zero variation are flagged.
+- Crossed ANOVA Gage R&R: balanced part/operator replicates, interaction retained, nonnegative variance estimates. Test fixtures check known variance components.
+- Reliability: constant-hazard repairable-system model; MTBF is undefined with zero failures and a one-sided 95% bound is displayed.
+- Three-station simulation: reproducible seeded service times, finite intermediate buffers, blocking after service and saturated input. Tests verify a deterministic case, repeatability, and station-time conservation.
+
+Use representative study designs, validate model assumptions and retain the exact inputs before drawing operational conclusions. These tools are not a substitute for a qualified MSA, reliability or simulation study.
