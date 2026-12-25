@@ -49,13 +49,13 @@ The examples are fictional; no employer records or proprietary production code a
 - [Two-proportion comparison](https://faresnov.com/tools/two-proportion-test-calculator) — descriptive difference and guarded normal approximation.
 - Four worksheets for FMEA, control plans, 8D and maintenance. 16 calculators and 12 worksheets in total.
 
-[Knowledge center](https://faresnov.com/knowledge/) · [Open-source impact](https://faresnov.com/impact) · [Security](SECURITY.md)
+[Knowledge center](https://faresnov.com/knowledge) · [Open-source impact](https://faresnov.com/impact) · [Security](SECURITY.md)
 
 ## Cite this software
 
-For v1.2.0, cite the exact GitHub tag and CITATION.cff until a new version-specific DOI is verified. The archived DOI below refers to v1.1.0, not v1.2.0.
+**Current version:** Al-Shubeilat, F. (2026). *Engineering Toolbox* (v1.2.0) [Computer software]. Zenodo. [10.5281/zenodo.25622784](https://doi.org/10.5281/zenodo.25622784).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621975.svg)](https://doi.org/10.5281/zenodo.25621975)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25622784.svg)](https://doi.org/10.5281/zenodo.25622784)
 
 **Version 1.1.0:** Al-Shubeilat, F. (2026). *Engineering Toolbox* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25621975](https://doi.org/10.5281/zenodo.25621975).
 

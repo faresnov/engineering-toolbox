@@ -14,11 +14,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for route in / /engineering /tools/ /knowledge/ /impact /open-source/shopfloor-app /tools/line-balance-calculator /sitemap.xml; do
-            curl --fail --silent --show-error --location --max-time 20 --retry 1 "https://faresnov.com${route}" -o /dev/null
+          failed=0
+          for route in / /engineering /tools/ /knowledge /impact /open-source/shopfloor-app /tools/line-balance-calculator /sitemap.xml; do
+            echo "Checking https://faresnov.com${route}"
+            if ! curl --fail --silent --show-error --location --max-redirs 5 --max-time 20 --retry 1 "https://faresnov.com${route}" -o /dev/null -w '%{http_code} %{url_effective}\n'; then failed=1; fi
           done
           curl --fail --silent --show-error --max-time 20 -I https://faresnov.com/ > headers.txt
+          test "$failed" -eq 0
           grep -qi '^strict-transport-security:' headers.txt
           grep -qi '^content-security-policy:' headers.txt
           grep -qi '^x-content-type-options: *nosniff' headers.txt
           echo 'HTTPS routes and required header names passed.'
+
