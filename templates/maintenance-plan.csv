@@ -1,0 +1,2 @@
+asset,task,last_service_meter_hours,approved_interval_hours,current_meter_hours,due_meter_hours,owner,completion_evidence,status
+DEMO-01,Fictional inspection,850,100,1000,950,Assigned owner,,Due

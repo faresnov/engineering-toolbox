@@ -2,7 +2,7 @@
 
 **Free, local-first engineering calculators and editable worksheets by Fares Al-Shubeilat.**
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.1.0-29634b)](VERSION)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.2.0-29634b)](VERSION)
 
 **[Launch Engineering Toolbox](https://faresnov.com/tools/)** · [Shopfloor Insights](https://faresnov.com/open-source/shopfloor-app) · [Engineering ecosystem](https://faresnov.com/engineering)
 
@@ -41,7 +41,19 @@ Open http://localhost:8080/tools/ after starting the development server. The sit
 
 The examples are fictional; no employer records or proprietary production code are included. Results are educational engineering estimates, not operational safety guidance, equipment settings, certified calculations or product-release decisions. Process capability requires a suitable variation estimate and separate stability evaluation; battery energy is nominal arithmetic only.
 
+## New in v1.2.0
+
+- [FMEA educational risk ranking](https://faresnov.com/tools/fmea-risk-prioritization-calculator) — ordinal RPN, separate severity review; not Action Priority.
+- [Line balance](https://faresnov.com/tools/line-balance-calculator) — station load, theoretical efficiency and station lower bound.
+- [Preventive maintenance planner](https://faresnov.com/tools/preventive-maintenance-planner) — use approved meter-hour intervals.
+- [Two-proportion comparison](https://faresnov.com/tools/two-proportion-test-calculator) — descriptive difference and guarded normal approximation.
+- Four worksheets for FMEA, control plans, 8D and maintenance. 16 calculators and 12 worksheets in total.
+
+[Knowledge center](https://faresnov.com/knowledge/) · [Open-source impact](https://faresnov.com/impact) · [Security](SECURITY.md)
+
 ## Cite this software
+
+For v1.2.0, cite the exact GitHub tag and CITATION.cff until a new version-specific DOI is verified. The archived DOI below refers to v1.1.0, not v1.2.0.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621975.svg)](https://doi.org/10.5281/zenodo.25621975)
 

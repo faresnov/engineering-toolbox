@@ -1,0 +1,24 @@
+name: Website health (daily)
+on:
+  schedule:
+    - cron: '21 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Public HTTPS routes and security headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          for route in / /engineering /tools/ /knowledge/ /impact /open-source/shopfloor-app /tools/line-balance-calculator /sitemap.xml; do
+            curl --fail --silent --show-error --location --max-time 20 --retry 1 "https://faresnov.com${route}" -o /dev/null
+          done
+          curl --fail --silent --show-error --max-time 20 -I https://faresnov.com/ > headers.txt
+          grep -qi '^strict-transport-security:' headers.txt
+          grep -qi '^content-security-policy:' headers.txt
+          grep -qi '^x-content-type-options: *nosniff' headers.txt
+          echo 'HTTPS routes and required header names passed.'

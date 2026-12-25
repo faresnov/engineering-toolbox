@@ -25,3 +25,15 @@ The worksheet templates are independent, generic starting points, not reproducti
 - Three-station simulation: reproducible seeded service times, finite intermediate buffers, blocking after service and saturated input. Tests verify a deterministic case, repeatability, and station-time conservation.
 
 Use representative study designs, validate model assumptions and retain the exact inputs before drawing operational conclusions. These tools are not a substitute for a qualified MSA, reliability or simulation study.
+
+
+## v1.2 validation additions
+
+| Utility | Known-answer check |
+|---|---|
+| FMEA RPN | 6 × 9 × 5 = 270; scores constrained to integer 1–10 |
+| Line balance | 35,45,30 s at 40 s takt: one overload, efficiency 81.48% |
+| Maintenance | Current 100 h, last 80 h, interval 10 h: 10 h overdue |
+| Two proportions | 50/100 vs 70/100, z ≈ 2.886751, p ≈ 0.003892; small expected counts withheld |
+
+These utilities are educational, not equipment or product approval methods. Tests include invalid-input cases.

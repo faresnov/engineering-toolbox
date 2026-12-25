@@ -1,0 +1,2 @@
+process_step,failure_mode,effect,cause,severity,occurrence,detection,current_prevention,current_detection,action,owner,due_date,validation_evidence,review_status
+Fictional inspection,Missed check,Unverified part,Unclear instruction,,,,,,,,,,Open
