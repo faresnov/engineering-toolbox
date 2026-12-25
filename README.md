@@ -39,6 +39,10 @@ The examples are fictional; no employer records or proprietary production code a
 
 ## Cite this software
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621784.svg)](https://doi.org/10.5281/zenodo.25621784)
+
+**Version 1.0.1:** Al-Shubeilat, F. (2026). *Engineering Toolbox* (v1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25621784](https://doi.org/10.5281/zenodo.25621784). The [all-versions DOI](https://doi.org/10.5281/zenodo.25621783) resolves to the latest archived version.
+
 Use GitHub’s “Cite this repository” option or [CITATION.cff](CITATION.cff). Include the version and URL when publishing reproducible work.
 
 ## Contribute

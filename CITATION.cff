@@ -9,3 +9,5 @@ repository-code: "https://github.com/faresnov/engineering-toolbox"
 url: "https://faresnov.com/tools/"
 license: MIT
 version: "1.0.1"
+doi: "10.5281/zenodo.25621784"
+date-released: 2026-12-25
