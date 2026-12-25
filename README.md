@@ -49,7 +49,7 @@ The examples are fictional; no employer records or proprietary production code a
 - [Two-proportion comparison](https://faresnov.com/tools/two-proportion-test-calculator) — descriptive difference and guarded normal approximation.
 - Four worksheets for FMEA, control plans, 8D and maintenance. 16 calculators and 12 worksheets in total.
 
-[Knowledge center](https://faresnov.com/knowledge) · [Open-source impact](https://faresnov.com/impact) · [Security](SECURITY.md)
+[Knowledge center](https://faresnov.com/knowledge-center) · [Open-source impact](https://faresnov.com/impact) · [Security](SECURITY.md)
 
 ## Cite this software
 
