@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {oee,yieldCalc,takt,capability,battery,torque,line,pareto} from '../src/calculators.mjs';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('OEE and factor identity',()=>{const r=oee({planned:480,down:60,ideal:30,total:760,good:740});near(r.oee,22200/28800);near(r.oee,r.availability*r.performance*r.quality);near(r.throughput,95);});
+test('OEE zero runtime and invalid counts',()=>{let r=oee({planned:60,down:60,ideal:10,total:0,good:0});assert.equal(r.oee,0);assert.equal(r.quality,null);assert.equal(r.performance,null);assert.throws(()=>oee({planned:60,down:60,ideal:10,total:2,good:1}));assert.throws(()=>oee({planned:'',down:0,ideal:10,total:2,good:1}));});
+test('OEE >100 performance is flagged',()=>{assert.ok(oee({planned:60,down:0,ideal:60,total:100,good:100}).warning);});
+test('yield counts and distinct denominators',()=>{const r=yieldCalc({units:3,attempts:4,passes:2,first:1,latest:2});near(r.first,1/3);near(r.latest,2/3);near(r.attempt,.5);assert.equal(r.extra,1);});
+test('yield rejects impossible aggregate data',()=>{assert.throws(()=>yieldCalc({units:4,attempts:4,passes:3,first:2,latest:3}));assert.throws(()=>yieldCalc({units:3,attempts:4,passes:4,first:1,latest:2}));});
+test('takt matches net time and theoretical capacity',()=>{const r=takt({minutes:420,demand:600,cycle:45});near(r.takt,42);assert.equal(r.capacity,560);assert.equal(r.gap,-40);near(r.actualRate,80);assert.throws(()=>takt({minutes:420,demand:0,cycle:45}));});
+test('capability basis and centered index',()=>{const r=capability({lower:9,upper:11,mean:10.2,sigma:.2,basis:'within'});near(r.spread,2/1.2);near(r.centered,.8/.6);assert.equal(r.basis,'within');assert.throws(()=>capability({lower:9,upper:8,mean:10,sigma:.2,basis:'overall'}));assert.throws(()=>capability({lower:9,upper:11,mean:10,sigma:0,basis:'overall'}));});
+test('capability allows negative index when mean outside spec',()=>{assert.ok(capability({lower:9,upper:11,mean:12,sigma:.2,basis:'overall'}).centered<0);});
+test('nominal battery arithmetic only',()=>{const r=battery({voltage:3.2,ah:100,series:4,parallel:2,load:500});near(r.packV,12.8);near(r.packAh,200);near(r.kwh,2.56);near(r.idealRuntime,5.12);assert.equal(r.cells,8);assert.throws(()=>battery({voltage:3.2,ah:100,series:2.5,parallel:2,load:500}));});
+test('torque tolerance incl floating-point boundary',()=>{const r=torque({target:50,percent:10,actual:55});near(r.lo,45);near(r.hi,55);assert.equal(r.within,true);assert.equal(torque({target:50,percent:10,actual:55.01}).within,false);assert.throws(()=>torque({target:0,percent:10,actual:0}));});
+test('serial line scenario finds next bottleneck and capacity',()=>{const r=line({a:34,b:45,c:40,d:32,station:2,cut:20,minutes:420});near(r.capacity,80);near(r.newCapacity,90);near(r.improvement,.125);assert.deepEqual(r.bottlenecks,[2]);assert.deepEqual(r.newBottlenecks,[3]);});
+test('pareto groups repeated causes and accumulates share',()=>{const r=pareto({rows:'Equipment fault,25\nMaterial shortage,15\nEquipment fault,5\nChangeover,20'});assert.equal(r.total,65);assert.equal(r.ranked[0].minutes,30);near(r.ranked.at(-1).cumulative,1);assert.throws(()=>pareto({rows:'A,-1'}));assert.throws(()=>pareto({rows:'A,0'}));assert.throws(()=>pareto({rows:'A,2,3'}));});

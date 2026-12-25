@@ -1,0 +1,18 @@
+# Validation and calculation boundaries
+
+Version 1.0.0. The calculator engine is pure JavaScript; the browser views consume the same functions as the test suite. Run `node --test tests/*.test.mjs` to reproduce the known-answer and invalid-input tests.
+
+| Calculator | Known-answer check | Key limitation |
+|---|---|---|
+| OEE | 480 min, 60 min downtime, 30 s ideal cycle, 760 total / 740 good -> 77.08% | Correct time/loss boundaries and a defensible ideal cycle are required. |
+| Yield | 3 units, 4 attempts, 2 passing attempts, 1 first pass, 2 latest pass -> 33.33%, 66.67%, 50% | Windowed first record may not be first-ever attempt. |
+| Takt | 420 min, demand 600, cycle 45 s -> 42 s takt, 560 modeled pieces | Idealized rate; no variation or extra losses modeled. |
+| Bottleneck | 34/45/40/32 s, 20% hypothetical station 2 reduction -> 80 to 90 pcs/h | A steady-state serial model, not discrete-event simulation. |
+| Capability | 9/11 specs, mean 10.2, sigma 0.2 -> Cpk 1.3333 | No inference of process stability or distribution. |
+| Battery | Abstract 4 x 2, 3.2 V, 100 Ah -> 2.56 kWh nominal | Nominal arithmetic only, not a pack design. |
+| Torque | Fictional 50 target, 10%, actual 54.2 -> 45 to 55 | Numerical range check only. |
+| Pareto | Fictional 25+5, 20, 15, 5 minutes -> 70 minutes | Input durations must be mutually exclusive. |
+
+Test error cases and edge cases (undefined factors, inconsistent counts, negative capability index, tied bottlenecks, duplicate downtime reasons). Check rounding separately from exact computations. JSON export contains inputs, result and software version. When inputs change, the display clears until Calculate is pressed again.
+
+The worksheet templates are independent, generic starting points, not reproductions of proprietary standards, or a substitute for customer-approved forms. Document local scale definitions, ownership and verification methods.

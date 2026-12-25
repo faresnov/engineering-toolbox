@@ -27,7 +27,7 @@ Requires Node.js 22+; no package installations or external dependencies.
 node --test tests/*.test.mjs
 node scripts/build.mjs
 node scripts/serve.mjs
-````
+```
 
 Open http://localhost:8080/tools/ after starting the development server. The site uses file-based HTML and extensionless paths; this server maps them locally. The `dist/tools` directory contains generated pages and assets; the website deploys these into its static public root.
 
