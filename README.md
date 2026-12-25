@@ -2,7 +2,7 @@
 
 **Free, local-first engineering calculators and editable worksheets by Fares Al-Shubeilat.**
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.0.0-29634b)](VERSION)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release](https://img.shields.io/badge/version-1.0.1-29634b)](VERSION)
 
 **[Launch Engineering Toolbox](https://faresnov.com/tools/)** · [Shopfloor Insights](https://faresnov.com/open-source/shopfloor-app) · [Engineering ecosystem](https://faresnov.com/engineering)
 

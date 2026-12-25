@@ -1,6 +1,6 @@
 # Validation and calculation boundaries
 
-Version 1.0.0. The calculator engine is pure JavaScript; the browser views consume the same functions as the test suite. Run `node --test tests/*.test.mjs` to reproduce the known-answer and invalid-input tests.
+Version 1.0.1. The calculator engine is pure JavaScript; the browser views consume the same functions as the test suite. Run `node --test tests/*.test.mjs` to reproduce the known-answer and invalid-input tests.
 
 | Calculator | Known-answer check | Key limitation |
 |---|---|---|
