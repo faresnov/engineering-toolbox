@@ -29,7 +29,7 @@ The OEE and takt examples are independent teaching fixtures; they are not measur
 | [MTBF and reliability](https://faresnov.com/tools/mtbf-reliability-calculator) | Constant-hazard model and zero-failure bound |
 | [Discrete-event line simulator](https://faresnov.com/tools/discrete-event-line-simulator) | Seeded finite-buffer blocking and throughput |
 
-Open each calculator for equations, editable examples, charts, JSON exports, print view and interpretation limitations. All calculations run in the browser. No login is needed. [Twelve original editable worksheets](https://faresnov.com/tools/#templates) support risk analysis, problem solving, time studies and loss logging.
+Open each calculator for equations, editable examples, charts, JSON exports, print view and interpretation limitations. All calculations run in the browser. No login is needed. [Twelve original editable worksheets](https://faresnov.com/tools/#templates) support risk analysis, problem solving, time studies and loss logging. The [manufacturing Excel template library](https://faresnov.com/tools/engineering-templates) includes a consolidated workbook, individual CSV and Markdown previews, and worked fictional examples.
 
 ## Develop locally
 
